@@ -18,16 +18,29 @@ btnAdicionar.addEventListener("click", function(){
 
     const li = document.createElement("li");
 
-    li.className = "list-group-item";
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
 
-    li.textContent = texto;
+    const span = document.createElement("span");
+    span.textContent = texto;
+
+    const btnRemover = document.createElement("button");
+    btnRemover.textContent = "Remover";
+    btnRemover.className = "btn btn-danger btn-sm";
+
+    btnRemover.addEventListener("click", function(){
+
+        lista.removeChild(li);
+
+    });
+
+    li.appendChild(span);
+    li.appendChild(btnRemover);
 
     lista.appendChild(li);
 
     input.value = "";
 
-
-    mensagem.textContent = "Tarefa adicionada com sucesso!";
+    mensagem.textContent = "Tarefa adicionada!";
     mensagem.className = "text-success";
 
 });
