@@ -1,11 +1,9 @@
-const botao = document.getElementById("btnMostrar");
+const botao = document.getElementById("btnAlterar");
 
 botao.addEventListener("click", function(){
 
-    const nome = document.getElementById("inputNome").value;
+    const texto = document.getElementById("texto");
 
-    const mensagem = document.getElementById("mensagem");
-
-    mensagem.textContent = "Olá " + nome + ", seja bem-vindo!";
+    texto.textContent = "Texto alterado com JavaScript!";
 
 });
