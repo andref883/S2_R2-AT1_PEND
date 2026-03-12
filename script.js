@@ -1,15 +1,16 @@
-const input = document.getElementById("inputItem");
-const botao = document.getElementById("btnAdicionar");
-const lista = document.getElementById("lista");
-const mensagem = document.getElementById("mensagem");
+const btnAdicionar = document.getElementById("btnAdicionar");
 
-function adicionarItem(){
+btnAdicionar.addEventListener("click", function(){
+
+    const input = document.getElementById("inputTarefa");
+    const lista = document.getElementById("listaTarefas");
+    const mensagem = document.getElementById("mensagem");
 
     const texto = input.value.trim();
 
     if(texto === ""){
 
-        mensagem.textContent = "Digite um item!";
+        mensagem.textContent = "Tarefa vazia!";
         mensagem.className = "text-danger";
 
         return;
@@ -25,17 +26,8 @@ function adicionarItem(){
 
     input.value = "";
 
-    mensagem.textContent = "Item adicionado!";
+
+    mensagem.textContent = "Tarefa adicionada com sucesso!";
     mensagem.className = "text-success";
-
-}
-
-botao.addEventListener("click", adicionarItem);
-
-input.addEventListener("keypress", function(e){
-
-    if(e.key === "Enter"){
-        adicionarItem();
-    }
 
 });
